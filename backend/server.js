@@ -11,15 +11,17 @@ async function bootstrap() {
   await connectDB();
   console.log(`[MongoDB] Connected to ${env.mongodbUri}`);
 
-  // Ensure baseline demo motors exist on fresh DB
-  await seedDatabase({ silentIfExists: true });
+  // Only auto-seed in non-production unless AUTO_SEED=true is explicitly set
+  if (env.autoSeed) {
+    await seedDatabase({ silentIfExists: true });
+  }
 
   const app = createApp();
   const server = http.createServer(app);
 
   const io = new Server(server, {
     cors: {
-      origin: env.clientUrl,
+      origin: env.clientUrls,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
       credentials: true,
     },

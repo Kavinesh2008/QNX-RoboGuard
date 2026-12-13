@@ -14,10 +14,17 @@ if (
   throw new Error('FATAL: JWT_SECRET must be set to a strong secret in production.');
 }
 
+const rawClientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+const clientUrls = rawClientUrl
+  .split(',')
+  .map((u) => u.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 export const env = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl: clientUrls[0] || 'http://localhost:5173',
+  clientUrls,
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/qnx-roboguard',
   jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
@@ -28,6 +35,9 @@ export const env = {
   qnxPort: Number(process.env.QNX_PORT) || 9100,
   simulatorIntervalMs: Number(process.env.SIMULATOR_INTERVAL_MS) || 2000,
   simulatorAutoStart: process.env.SIMULATOR_AUTO_START === 'true',
+  autoSeed:
+    process.env.AUTO_SEED === 'true' ||
+    (process.env.NODE_ENV || 'development') !== 'production',
   adminName: process.env.ADMIN_NAME || 'System Administrator',
   adminEmail: process.env.ADMIN_EMAIL || 'admin@roboguard.io',
   adminPassword: process.env.ADMIN_PASSWORD || '',
