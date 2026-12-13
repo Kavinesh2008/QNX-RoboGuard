@@ -1,0 +1,126 @@
+{
+  "modelVersion": "rf-roboguard-v1.0.0",
+  "algorithm": "RandomForestClassifier (scikit-learn)",
+  "datasetType": "Synthetic Physical-Regime Demonstration Dataset",
+  "datasetLimitations": "Trained on synthetic demonstration data generated from physical motor fault envelopes. Replace with plant-specific historical SCADA/PLC telemetry before production deployment.",
+  "totalSamples": 2400,
+  "trainSamples": 1920,
+  "testSamples": 480,
+  "accuracy": 0.9979,
+  "labels": [
+    "Critical Multi-Fault",
+    "Early Bearing Wear",
+    "Electrical Overcurrent",
+    "Nominal Operation",
+    "Rotor / Speed Instability",
+    "Thermal Overload"
+  ],
+  "confusionMatrix": [
+    [
+      80,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      70,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      59,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      140,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      60,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      70
+    ]
+  ],
+  "classificationReport": {
+    "Critical Multi-Fault": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 80.0
+    },
+    "Early Bearing Wear": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 70.0
+    },
+    "Electrical Overcurrent": {
+      "precision": 1.0,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9915966386554622,
+      "support": 60.0
+    },
+    "Nominal Operation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 140.0
+    },
+    "Rotor / Speed Instability": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "Thermal Overload": {
+      "precision": 0.9859154929577465,
+      "recall": 1.0,
+      "f1-score": 0.9929078014184397,
+      "support": 70.0
+    },
+    "accuracy": 0.9979166666666667,
+    "macro avg": {
+      "precision": 0.9976525821596244,
+      "recall": 0.9972222222222222,
+      "f1-score": 0.9974174066789837,
+      "support": 480.0
+    },
+    "weighted avg": {
+      "precision": 0.9979460093896714,
+      "recall": 0.9979166666666667,
+      "f1-score": 0.9979153008721219,
+      "support": 480.0
+    }
+  },
+  "featureImportances": {
+    "vibration": 0.2651,
+    "temperature": 0.3615,
+    "speed": 0.14,
+    "current": 0.2334
+  },
+  "trainedAt": "2026-12-12T10:27:46.059866+00:00"
+}

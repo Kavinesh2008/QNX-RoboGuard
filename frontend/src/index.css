@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-rg-bg: #090B0E;
+  --color-rg-surface: #101319;
+  --color-rg-card: #141820;
+  --color-rg-elevated: #1A1F29;
+  --color-rg-border: #222834;
+  --color-rg-orange: #FF6B1A;
+  --color-rg-cyan: #06B6D4;
+  --color-rg-green: #10B981;
+  --color-rg-amber: #F59E0B;
+  --color-rg-red: #EF4444;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #090B0E;
+    color: #F1F5F9;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Industrial dot matrix background for telemetry flow & topology canvases */
+.bg-industrial-grid {
+  background-color: #101319;
+  background-image: radial-gradient(#222834 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-industrial-card {
+  background: linear-gradient(180deg, rgba(22, 27, 36, 0.95) 0%, rgba(16, 19, 25, 0.98) 100%);
+  border: 1px solid #222834;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle orange & cyan industrial glow accents */
+.glow-orange-sm {
+  box-shadow: 0 0 18px rgba(255, 107, 26, 0.22);
+}
+
+.glow-cyan-sm {
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.2);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090B0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #272E3C;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #384256;
+}
+
+/* React Flow dark industrial overrides */
+.react-flow__controls {
+  background: #141820 !important;
+  border: 1px solid #222834 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: #141820 !important;
+  border-bottom: 1px solid #222834 !important;
+  fill: #94A3B8 !important;
+}
+.react-flow__controls-button:hover {
+  background: #1A1F29 !important;
+  fill: #FF6B1A !important;
+}
+.react-flow__minimap {
+  background: #101319 !important;
+  border: 1px solid #222834 !important;
+  border-radius: 8px !important;
+}
